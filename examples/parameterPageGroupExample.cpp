@@ -57,6 +57,7 @@ static const _NT_parameterPages parameterPages = {
 	.pages = pages,
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -66,6 +67,7 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	_parameterPageGroupExample* alg = new (ptrs.sram) _parameterPageGroupExample();
@@ -97,6 +99,7 @@ static const _NT_factory factory =
 	.tags = kNT_tagUtility,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

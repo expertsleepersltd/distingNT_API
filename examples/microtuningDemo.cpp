@@ -52,6 +52,7 @@ struct _microtuningDemo : public _NT_algorithm
 	bool			awaitingCallback;
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -61,12 +62,14 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 static void requestCallback( void* callbackData )
 {
 	_microtuningDemo* pThis = (_microtuningDemo*)callbackData;
 	pThis->awaitingCallback = false;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	static_assert( kNumParams == ARRAY_SIZE(parameters) );
@@ -91,6 +94,7 @@ _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorit
 	return alg;
 }
 
+_NT_DRAM_SECTION
 int 	parameterString( _NT_algorithm* self, int p, int v, char* buff )
 {
 	int len = 0;
@@ -161,6 +165,7 @@ void 	step( _NT_algorithm* self, float* busFrames, int numFramesBy4 )
 		memset( out, 0, numFrames * sizeof(float) );
 }
 
+_NT_DRAM_SECTION
 bool	draw( _NT_algorithm* self )
 {
 	_microtuningDemo* pThis = (_microtuningDemo*)self;
@@ -192,6 +197,7 @@ static const _NT_factory factory =
 	.parameterString = parameterString,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

@@ -171,6 +171,7 @@ static inline bool rise(const float v, bool &state)
 
 /* ───── requirements ───── */
 // Use const for sp pointer
+_NT_DRAM_SECTION
 static void calcReq(_NT_algorithmRequirements &r, const int32_t *const sp)
 {
     // Use enum for spec indices
@@ -231,6 +232,7 @@ static void parameterChanged(_NT_algorithm *self_base, int p);
 
 /* ───── constructor ───── */
 // Use const for pointers where possible
+_NT_DRAM_SECTION
 static _NT_algorithm *construct(const _NT_algorithmMemoryPtrs &m,
                                 const _NT_algorithmRequirements &r,
                                 const int32_t *const sp)
@@ -598,7 +600,7 @@ static const _NT_factory gFactory = {
     .customUi = nullptr,
     .setupUi = nullptr};
 
-extern "C" uintptr_t pluginEntry(_NT_selector s, uint32_t i)
+extern "C" _NT_DRAM_SECTION uintptr_t pluginEntry(_NT_selector s, uint32_t i)
 {
     switch (s)
     {

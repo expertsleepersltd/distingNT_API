@@ -46,6 +46,7 @@ struct _fileApiDemo : public _NT_algorithm
 	bool			fileOperation(void);
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -55,6 +56,7 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	static_assert( kNumParams == ARRAY_SIZE(parameters) );
@@ -86,6 +88,7 @@ void	parameterChanged( _NT_algorithm* self, int p )
 	}
 }
 
+_NT_DRAM_SECTION
 void		_fileApiDemo::callback( void* callbackData )
 {
 	_fileApiDemo* pThis = (_fileApiDemo*)callbackData;
@@ -93,6 +96,7 @@ void		_fileApiDemo::callback( void* callbackData )
 	pThis->status = success ? kComplete : kFailed;
 }
 
+_NT_DRAM_SECTION
 bool		_fileApiDemo::fileOperation(void)
 {
 	// all filesystem API calls must be within this function,
@@ -169,6 +173,7 @@ void 	step( _NT_algorithm* self, float* busFrames, int numFramesBy4 )
 {
 }
 
+_NT_DRAM_SECTION
 bool	draw( _NT_algorithm* self )
 {
 	_fileApiDemo* pThis = (_fileApiDemo*)self;
@@ -198,6 +203,7 @@ static const _NT_factory factory =
 	.tags = kNT_tagUtility,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

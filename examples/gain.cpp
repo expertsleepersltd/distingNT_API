@@ -52,6 +52,7 @@ static const _NT_parameterPages parameterPages = {
 	.pages = pages,
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -61,6 +62,7 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	_gainAlgorithm* alg = new (ptrs.sram) _gainAlgorithm();
@@ -69,6 +71,7 @@ _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorit
 	return alg;
 }
 
+_NT_DRAM_SECTION
 int 	parameterString( _NT_algorithm* self, int p, int v, char* buff )
 {
 	int len = 0;
@@ -114,6 +117,7 @@ void 	step( _NT_algorithm* self, float* busFrames, int numFramesBy4 )
 	}
 }
 
+_NT_DRAM_SECTION
 bool	draw( _NT_algorithm* self )
 {
 	_gainAlgorithm* pThis = (_gainAlgorithm*)self;

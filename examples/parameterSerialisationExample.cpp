@@ -87,6 +87,7 @@
  * parameter serialisation methods live. NT_algorithmIndex() tells us which
  * slot we are in, and NT_getSlot() fills in an _NT_slot for that slot.
  */
+_NT_DRAM_SECTION
 static bool	getOwnSlot( _NT_algorithm* self, _NT_slot& slot )
 {
 	int32_t index = NT_algorithmIndex( self );
@@ -152,6 +153,7 @@ struct _gainMuteAlgorithm : public _NT_algorithm
 	float	gain;		// the gain to apply, taking the mute into account
 };
 
+_NT_DRAM_SECTION
 static void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -161,6 +163,7 @@ static void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 static _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	_gainMuteAlgorithm* alg = new (ptrs.sram) _gainMuteAlgorithm();
@@ -206,6 +209,7 @@ static void	step( _NT_algorithm* self, float* busFrames, int numFramesBy4 )
  * includes the system parameters as well as our own, so this loop writes
  * every parameter, starting with Bypass.
  */
+_NT_DRAM_SECTION
 static void	serialiseParameters( _NT_algorithm* self, _NT_jsonStream& stream )
 {
 	_NT_slot slot;
@@ -235,6 +239,7 @@ static void	serialiseParameters( _NT_algorithm* self, _NT_jsonStream& stream )
  * Return false only if the JSON is not what we expect. The host then reports
  * that the preset's parameters could not be loaded.
  */
+_NT_DRAM_SECTION
 static bool	deserialiseParameters( _NT_algorithm* self, _NT_jsonParse& parse )
 {
 	_NT_slot slot;
@@ -403,6 +408,7 @@ struct _gainMuteMultiAlgorithm : public _NT_algorithm
 	float				gains[ kMaxChannels ];		// the gain to apply to each channel, taking the mutes into account
 };
 
+_NT_DRAM_SECTION
 static void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	int32_t numChannels = specifications[0];
@@ -414,6 +420,7 @@ static void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 static _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	int32_t numChannels = specifications[0];
@@ -438,6 +445,7 @@ static void	parameterChanged( _NT_algorithm* self, int p )
 }
 
 // Show the channel number in front of each per-channel parameter's name, e.g. "2:Gain".
+_NT_DRAM_SECTION
 static int	parameterUiPrefix( _NT_algorithm* self, int p, char* buff )
 {
 	int len = 0;
@@ -488,6 +496,7 @@ static void	step( _NT_algorithm* self, float* busFrames, int numFramesBy4 )
  * our own common parameters. They come first in the slot's numbering, so the
  * common array is simply slot parameters 0 to offset + kNumCommonParameters - 1.
  */
+_NT_DRAM_SECTION
 static void	serialiseParameters( _NT_algorithm* self, _NT_jsonStream& stream )
 {
 	_gainMuteMultiAlgorithm* pThis = (_gainMuteMultiAlgorithm*)self;
@@ -531,6 +540,7 @@ static void	serialiseParameters( _NT_algorithm* self, _NT_jsonStream& stream )
  * at least one value, which hasn't been read yet. Calling more() again before
  * reading that value is fine; it just returns true again.
  */
+_NT_DRAM_SECTION
 static bool	deserialiseFlatParameters( _NT_slot& slot, _NT_jsonParse& parse )
 {
 	uint32_t numParameters = slot.numParameters();
@@ -569,6 +579,7 @@ static bool	deserialiseFlatParameters( _NT_slot& slot, _NT_jsonParse& parse )
  * Every loop pass consumes exactly one value, and every array that we enter
  * with beginArray() is left by the final call to more() that returns false.
  */
+_NT_DRAM_SECTION
 static bool	deserialiseParameters( _NT_algorithm* self, _NT_jsonParse& parse )
 {
 	_gainMuteMultiAlgorithm* pThis = (_gainMuteMultiAlgorithm*)self;
@@ -661,6 +672,7 @@ static const _NT_factory factory =
 
 }	// namespace multi
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

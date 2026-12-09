@@ -54,6 +54,7 @@ struct _wavetableDemo : public _NT_algorithm
 	static constexpr int kBufferSizeFrames = 256 * 2048;
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -63,12 +64,14 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 static void requestCallback( void* callbackData )
 {
 	_wavetableDemo* pThis = (_wavetableDemo*)callbackData;
 	pThis->awaitingCallback = false;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	static_assert( kNumParams == ARRAY_SIZE(parameters) );
@@ -169,6 +172,7 @@ void 	step( _NT_algorithm* self, float* busFrames, int numFramesBy4 )
 	pThis->phase = p;
 }
 
+_NT_DRAM_SECTION
 bool	draw( _NT_algorithm* self )
 {
 	_wavetableDemo* pThis = (_wavetableDemo*)self;
@@ -223,6 +227,7 @@ static const _NT_factory factory =
 	.tags = kNT_tagInstrument,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

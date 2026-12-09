@@ -15,6 +15,7 @@ struct _algorithm2 : public _NT_algorithm
 	~_algorithm2() {}
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements1( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = 0;
@@ -24,6 +25,7 @@ void	calculateRequirements1( _NT_algorithmRequirements& req, const int32_t* spec
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 void	calculateRequirements2( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = 0;
@@ -33,12 +35,14 @@ void	calculateRequirements2( _NT_algorithmRequirements& req, const int32_t* spec
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct1( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	_algorithm1* alg = new (ptrs.sram) _algorithm1();
 	return alg;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct2( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	_algorithm2* alg = new (ptrs.sram) _algorithm2();
@@ -95,6 +99,7 @@ static const _NT_factory factory2 =
 	.midiMessage = NULL,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

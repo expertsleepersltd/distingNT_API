@@ -65,6 +65,7 @@ static const _NT_parameterPages parameterPages = {
 	.pages = pages,
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -74,6 +75,7 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	_gainAlgorithm* alg = new (ptrs.sram) _gainAlgorithm();
@@ -116,6 +118,7 @@ void 	step( _NT_algorithm* self, float* busFrames, int numFramesBy4 )
 	}
 }
 
+_NT_DRAM_SECTION
 bool	draw( _NT_algorithm* self )
 {
 	_gainAlgorithm* pThis = (_gainAlgorithm*)self;
@@ -128,11 +131,13 @@ bool	draw( _NT_algorithm* self )
 	return false;
 }
 
+_NT_DRAM_SECTION
 uint32_t	hasCustomUi( _NT_algorithm* self )
 {
 	return kNT_potC;
 }
 
+_NT_DRAM_SECTION
 void	customUi( _NT_algorithm* self, const _NT_uiData& data )
 {
 	if ( data.controls & kNT_potC )
@@ -142,11 +147,13 @@ void	customUi( _NT_algorithm* self, const _NT_uiData& data )
 	}
 }
 
+_NT_DRAM_SECTION
 void	setupUi( _NT_algorithm* self, _NT_float3& pots )
 {
 	pots[1] = self->v[kParamGain] * 0.01f;
 }
 
+_NT_DRAM_SECTION
 void	serialise( _NT_algorithm* self, _NT_jsonStream& stream )
 {
 	stream.addMemberName( "test_array" );
@@ -167,6 +174,7 @@ void	serialise( _NT_algorithm* self, _NT_jsonStream& stream )
 	stream.closeObject();
 }
 
+_NT_DRAM_SECTION
 bool	deserialise( _NT_algorithm* self, _NT_jsonParse& parse )
 {
 	int num;
@@ -256,6 +264,7 @@ static const _NT_factory factory =
 	.deserialise = deserialise,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

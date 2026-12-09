@@ -86,6 +86,7 @@ struct _gainAlgorithm : public _NT_algorithm
 	float 				gains[kMaxChannels];
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	int32_t numChannels = specifications[0];
@@ -97,6 +98,7 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	int32_t numChannels = specifications[0];
@@ -115,6 +117,7 @@ void	parameterChanged( _NT_algorithm* self, int p )
 	}
 }
 
+_NT_DRAM_SECTION
 int 	parameterUiPrefix( _NT_algorithm* self, int p, char* buff )
 {
 	int len = 0;
@@ -172,6 +175,7 @@ static const _NT_factory factory =
 	.parameterUiPrefix = parameterUiPrefix,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

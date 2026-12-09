@@ -72,6 +72,7 @@ _NT_parameterPages parameterPages = {
 };
 
 // Calculate memory requirements for the algorithm
+_NT_DRAM_SECTION
 void calculateRequirements(_NT_algorithmRequirements &req, const int32_t* specifications)
 {
     req.numParameters = ARRAY_SIZE(parameters);
@@ -82,6 +83,7 @@ void calculateRequirements(_NT_algorithmRequirements &req, const int32_t* specif
 }
 
 // Construct the algorithm
+_NT_DRAM_SECTION
 _NT_algorithm *construct(const _NT_algorithmMemoryPtrs &ptrs, const _NT_algorithmRequirements &req, const int32_t* specifications)
 {
     _midiCcConverterAlgorithm *alg = new (ptrs.sram) _midiCcConverterAlgorithm((_midiCcConverterAlgorithm_DTC *)ptrs.dtc);
@@ -258,6 +260,7 @@ _NT_factory factory = {
 };
 
 // Plugin entry point
+_NT_DRAM_SECTION
 uintptr_t pluginEntry(_NT_selector selector, uint32_t data)
 {
     switch (selector)

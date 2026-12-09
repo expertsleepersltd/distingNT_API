@@ -36,6 +36,7 @@ static const _NT_parameterPages parameterPages = {
 	.pages = pages,
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -45,6 +46,7 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	_stringParameterExample* alg = new (ptrs.sram) _stringParameterExample();
@@ -58,6 +60,7 @@ void 	step( _NT_algorithm* self, float* busFrames, int numFramesBy4 )
 {
 }
 
+_NT_DRAM_SECTION
 void	serialise( _NT_algorithm* self, _NT_jsonStream& stream )
 {
 	_stringParameterExample* pThis = (_stringParameterExample*)self;
@@ -65,6 +68,7 @@ void	serialise( _NT_algorithm* self, _NT_jsonStream& stream )
    	stream.addString( pThis->bar );
 }
 
+_NT_DRAM_SECTION
 bool	deserialise( _NT_algorithm* self, _NT_jsonParse& parse )
 {
 	_stringParameterExample* pThis = (_stringParameterExample*)self;
@@ -92,6 +96,7 @@ bool	deserialise( _NT_algorithm* self, _NT_jsonParse& parse )
 	return true;
 }
 
+_NT_DRAM_SECTION
 int		stringParameterBuffer( _NT_algorithm* self, int p, char*& buff )
 {
 	_stringParameterExample* pThis = (_stringParameterExample*)self;
@@ -121,6 +126,7 @@ static const _NT_factory factory =
 	.stringParameterBuffer = stringParameterBuffer,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )

@@ -51,6 +51,7 @@ struct _largeSysExDemo : public _NT_algorithm
 	void			complete(void);
 };
 
+_NT_DRAM_SECTION
 void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	req.numParameters = ARRAY_SIZE(parameters);
@@ -60,6 +61,7 @@ void	calculateRequirements( _NT_algorithmRequirements& req, const int32_t* speci
 	req.itc = 0;
 }
 
+_NT_DRAM_SECTION
 _NT_algorithm*	construct( const _NT_algorithmMemoryPtrs& ptrs, const _NT_algorithmRequirements& req, const int32_t* specifications )
 {
 	static_assert( kNumParams == ARRAY_SIZE(parameters) );
@@ -107,16 +109,19 @@ void	_largeSysExDemo::parameterChanged( int p )
 	}
 }
 
+_NT_DRAM_SECTION
 void	_largeSysExDemo::fetchCallback( void* callbackData, const uint8_t*& data, uint32_t& count, bool& end )
 {
 	((_largeSysExDemo*)callbackData)->fetch( data, count, end );
 }
 
+_NT_DRAM_SECTION
 void	_largeSysExDemo::fetchCallback2( void* callbackData, const uint8_t*& data, uint32_t& count, bool& end )
 {
 	((_largeSysExDemo*)callbackData)->fetch2( data, count, end );
 }
 
+_NT_DRAM_SECTION
 void	_largeSysExDemo::completeCallback( void* callbackData )
 {
 	((_largeSysExDemo*)callbackData)->complete();
@@ -124,6 +129,7 @@ void	_largeSysExDemo::completeCallback( void* callbackData )
 
 static const uint8_t header[] = { 0xF0, 0x00, 0x21, 0x27, 0x6D, 0, 0x33, 0 };
 
+_NT_DRAM_SECTION
 void	_largeSysExDemo::fetch( const uint8_t*& data, uint32_t& count, bool& end )
 {
 	// method 1
@@ -155,6 +161,7 @@ void	_largeSysExDemo::fetch( const uint8_t*& data, uint32_t& count, bool& end )
 	}
 }
 
+_NT_DRAM_SECTION
 void	_largeSysExDemo::fetch2( const uint8_t*& data, uint32_t& count, bool& end )
 {
 	// method 2
@@ -187,6 +194,7 @@ void	_largeSysExDemo::fetch2( const uint8_t*& data, uint32_t& count, bool& end )
 	}
 }
 
+_NT_DRAM_SECTION
 void	_largeSysExDemo::complete(void)
 {
 	busy = false;
@@ -209,6 +217,7 @@ static const _NT_factory factory =
 	.tags = kNT_tagUtility,
 };
 
+_NT_DRAM_SECTION
 uintptr_t pluginEntry( _NT_selector selector, uint32_t data )
 {
 	switch ( selector )
