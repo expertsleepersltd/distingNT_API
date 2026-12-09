@@ -64,6 +64,10 @@ public:
     // buff[] should be at least of size kNT_parameterStringSize
     uint32_t		parameterString( uint32_t index, char* buff ) const;
 
+    // These two methods are to be used exclusively within the (de)serialiseParameters callbacks
+    void			serialiseParameter( class _NT_jsonStream& stream, uint32_t index ) const;
+    bool			deserialiseParameter( class _NT_jsonParse& parse, uint32_t index );
+
 };
 
 #endif /* _DISTINGNT_SLOT_H_ */

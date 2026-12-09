@@ -35,6 +35,8 @@ private:
 	_NT_jsonStream(const _NT_jsonStream&);
 	void operator=(const _NT_jsonStream&);
 
+	friend class _NT_slot;
+
 #ifdef _DISTINGNT_SERIALISATION_INTERNAL
 public:
 #endif
@@ -73,11 +75,14 @@ private:
 	_NT_jsonParse(const _NT_jsonParse&);
 	void operator=(const _NT_jsonParse&);
 
+	friend class _NT_slot;
+
 #ifdef _DISTINGNT_SERIALISATION_INTERNAL
 public:
 #endif
 	_NT_jsonParse( void*, int );
 	~_NT_jsonParse();
+	int		get(void) const { return i; }
 
 public:
 	// Get the number of elements in an array. Returns false if current token is not an array.

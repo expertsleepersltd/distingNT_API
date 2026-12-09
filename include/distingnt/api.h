@@ -48,8 +48,9 @@ enum _NT_version
 	kNT_apiVersion14,				// Add kNT_unitString and stringParameterBuffer(). Compatible with v4-13.
 	kNT_apiVersion15,				// Add audioWorkerStackSize and NT_audioWorkerSubmit(). Compatible with v4-14.
 	kNT_apiVersion16,				// Add _NT_jsonParse beginArray(), beginObject(), more(), and skipValue(). Compatible with v4-15.
+	kNT_apiVersion17,				// Add (de)serialiseParameters() and _NT_slot::(de)serialiseParameter(). Compatible with v4-16.
 
-	kNT_apiVersionCurrent 		= kNT_apiVersion16
+	kNT_apiVersionCurrent 		= kNT_apiVersion17
 };
 
 /*
@@ -569,6 +570,27 @@ struct _NT_factory
 	 * the worker is called.
 	 */
 	uint32_t		audioWorkerStackSize;
+
+    /*
+     * Called by the host to allow the plug-in to serialise its own parameters.
+     * You might choose to do this, for example, to serialise parameters in multiple arrays
+     * relating to different specifications.
+     * Call _NT_slot::serialiseParameter() to serialise each parameter.
+     * If you define this callback you are completely responsible for serialising all
+     * of the algorithm's parameters, including the ones defined by the system.
+     * Use NT_parameterOffset() to convert between internal and system indexing.
+     */
+    void			(*serialiseParameters)( _NT_algorithm* self, class _NT_jsonStream& stream );
+
+    /*
+     * Called by the host to allow the plug-in to deserialise its own parameters.
+     * Call _NT_slot::deserialiseParameter() to deserialise each parameter.
+     * Return boolean success.
+     * Note: if you add this callback to a plug-in that previously didn't use it,
+     * you'll need to handle presets saved with parameters in the default format
+     * to maintain compatibility with old preset files.
+     */
+    bool			(*deserialiseParameters)( _NT_algorithm* self, class _NT_jsonParse& parse );
 };
 
 extern "C" {
